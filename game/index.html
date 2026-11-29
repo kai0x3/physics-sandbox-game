@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topple Lab — Physics Sandbox Studio</title>
+<style>
+  :root {
+    --panel: #221c2e;
+    --panel-edge: #3a3152;
+    --ink: #f3e9d2;
+    --dim: #b8a888;
+    --accent: #ffb84d;
+    --accent-ink: #2a1c08;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #17131f;
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 9px 16px 7px;
+    border-bottom: 2px solid var(--panel-edge);
+    background: var(--panel);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 21px;
+    letter-spacing: 0.4px;
+  }
+  header h1 .lab { color: var(--accent); }
+  header p {
+    margin: 0;
+    color: var(--dim);
+    font-size: 13px;
+  }
+  header #stats {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .layout { display: flex; align-items: stretch; }
+  aside {
+    width: 208px;
+    flex: 0 0 208px;
+    background: var(--panel);
+    border-right: 2px solid var(--panel-edge);
+    padding: 10px 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  aside h2 {
+    margin: 2px 0 6px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--dim);
+  }
+  #tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  button {
+    font: inherit;
+    color: var(--ink);
+    background: #2e2742;
+    border: 1.5px solid var(--panel-edge);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  .tool {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    padding: 6px 2px 5px;
+    font-size: 11.5px;
+    line-height: 1.15;
+  }
+  .tool .icon { font-size: 17px; }
+  .tool kbd {
+    font-size: 9px;
+    color: var(--dim);
+    background: rgba(0,0,0,0.25);
+    border-radius: 3px;
+    padding: 0 4px;
+  }
+  .tool.active kbd { color: var(--accent-ink); }
+  .scene, .world-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 6px 9px;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  #hint {
+    margin-top: auto;
+    font-size: 12px;
+    color: var(--dim);
+    border-top: 1px dashed var(--panel-edge);
+    padding-top: 8px;
+    min-height: 42px;
+  }
+  .stage {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background: #100d16;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: crosshair;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🧱 TOPPLE <span class="lab">LAB</span></h1>
+  <p>Physics Sandbox Studio — build it, launch it, knock it down.</p>
+  <span id="stats">0 pieces in play</span>
+</header>
+<div class="layout">
+  <aside>
+    <section>
+      <h2>Build / Spawn</h2>
+      <div id="tools"></div>
+    </section>
+    <section>
+      <h2>Scenes</h2>
+      <div id="scenes"></div>
+    </section>
+    <section>
+      <h2>World</h2>
+      <button class="world-btn" id="gravity">Gravity: 🌍 Earth</button>
+      <button class="world-btn" id="wind">Wind: Calm</button>
+      <button class="world-btn" id="pause">⏸ Pause</button>
+      <button class="world-btn" id="boom">💥 Big Blast</button>
+      <button class="world-btn" id="clear">🗑️ Clear Yard</button>
+    </section>
+    <p id="hint">Drag any piece to move or throw it</p>
+  </aside>
+  <div class="stage">
+    <canvas id="stage" width="1056" height="720"></canvas>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
